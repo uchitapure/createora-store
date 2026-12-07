@@ -330,3 +330,269 @@
     min-height: 440px;
   }
 }
+
+/* ==================================
+   CREATEORA - THE BLOOM HERO
+================================== */
+
+.bloom-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 35px;
+  min-height: 650px;
+  padding: 75px 8%;
+  background: linear-gradient(120deg, #f8f0e9, #f2e5dc);
+  overflow: hidden;
+}
+
+.bloom-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 490px;
+  animation: bloomTextReveal 1s ease both;
+}
+
+.bloom-copy h1 {
+  font-family: var(--serif);
+  font-size: clamp(48px, 6vw, 78px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 18px 0;
+  color: #40332e;
+}
+
+.bloom-copy h1 em {
+  color: var(--rose);
+  font-weight: 400;
+}
+
+.bloom-copy .hero-text {
+  max-width: 390px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.bloom-caption {
+  margin-top: 42px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #a58a7c;
+}
+
+/* FLOWER SCENE */
+
+.bloom-scene {
+  position: relative;
+  width: min(100%, 530px);
+  aspect-ratio: 1;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.bloom-orbit {
+  position: absolute;
+  width: 76%;
+  height: 76%;
+  border: 1px solid rgba(177, 135, 116, .25);
+  border-radius: 50%;
+  animation: bloomOrbitReveal 2.5s ease both;
+}
+
+.orbit-one {
+  transform: rotate(-25deg) scale(.7);
+}
+
+.orbit-two {
+  width: 92%;
+  height: 92%;
+  border-style: dashed;
+  animation-delay: .2s;
+}
+
+/* FLOWER PETALS */
+
+.bloom-petal {
+  position: absolute;
+  width: 24%;
+  height: 34%;
+  left: 38%;
+  top: 16%;
+  border-radius: 50% 50% 44% 44%;
+  transform-origin: 50% 100%;
+  background: radial-gradient(ellipse at 45% 25%, #fffaf3 0%, #e9b9b5 65%, #c98d91 100%);
+  box-shadow: inset -7px -8px 15px rgba(150, 92, 88, .12),
+              0 8px 22px rgba(122, 79, 68, .08);
+  opacity: 0;
+  animation: bloomPetalAssemble 2s cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+.petal-one { transform: rotate(0deg) translateY(-65px) scale(.2); animation-delay: .1s; }
+.petal-two { transform: rotate(72deg) translateY(-65px) scale(.2); animation-delay: .25s; }
+.petal-three { transform: rotate(144deg) translateY(-65px) scale(.2); animation-delay: .4s; }
+.petal-four { transform: rotate(216deg) translateY(-65px) scale(.2); animation-delay: .55s; }
+.petal-five { transform: rotate(288deg) translateY(-65px) scale(.2); animation-delay: .7s; }
+
+.bloom-center {
+  position: absolute;
+  width: 13%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff4d5, #c69a55 75%);
+  box-shadow: 0 0 25px rgba(198, 154, 85, .35);
+  opacity: 0;
+  transform: scale(.2);
+  animation: bloomCenterReveal .7s 1.7s ease forwards;
+  z-index: 2;
+}
+
+/* PEARL DETAILS */
+
+.bloom-pearl {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff, #f2dfc4 65%, #c9aa8b);
+  box-shadow: 0 3px 10px rgba(90, 65, 45, .15);
+  opacity: 0;
+  animation: bloomPearlReveal .7s ease forwards;
+}
+
+.pearl-one { top: 18%; left: 23%; animation-delay: 1.3s; }
+.pearl-two { bottom: 22%; right: 20%; animation-delay: 1.5s; }
+.pearl-three { top: 30%; right: 13%; animation-delay: 1.7s; }
+
+/* BRAND REVEAL */
+
+.bloom-brand {
+  position: absolute;
+  bottom: 15%;
+  font-family: var(--serif);
+  font-size: clamp(29px, 4vw, 43px);
+  letter-spacing: 3px;
+  color: #554037;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: bloomBrandReveal 1s 2s ease forwards;
+}
+
+.bloom-brand span {
+  color: var(--rose);
+  font-size: 19px;
+  vertical-align: top;
+  margin-left: 5px;
+}
+
+.bloom-subtitle {
+  position: absolute;
+  bottom: 9%;
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: #a58a7c;
+  opacity: 0;
+  animation: bloomBrandReveal 1s 2.3s ease forwards;
+}
+
+/* ANIMATION KEYFRAMES */
+
+@keyframes bloomPetalAssemble {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--petal-angle, 0deg)) translateY(-130px) scale(.15);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--petal-angle, 0deg)) translateY(0) scale(1);
+  }
+}
+
+.petal-one { --petal-angle: 0deg; }
+.petal-two { --petal-angle: 72deg; }
+.petal-three { --petal-angle: 144deg; }
+.petal-four { --petal-angle: 216deg; }
+.petal-five { --petal-angle: 288deg; }
+
+@keyframes bloomCenterReveal {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bloomPearlReveal {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bloomBrandReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bloomTextReveal {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bloomOrbitReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .bloom-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 5px;
+    padding: 55px 6% 35px;
+    min-height: auto;
+  }
+
+  .bloom-copy {
+    margin: auto;
+  }
+
+  .bloom-copy h1 {
+    font-size: clamp(43px, 11vw, 58px);
+  }
+
+  .bloom-copy .hero-text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .bloom-caption {
+    margin-top: 22px;
+  }
+
+  .bloom-scene {
+    width: min(100%, 390px);
+  }
+
+  .bloom-petal {
+    width: 25%;
+    height: 35%;
+  }
+
+  .bloom-brand {
+    bottom: 13%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom-hero *,
+  .bloom-hero *::before {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
