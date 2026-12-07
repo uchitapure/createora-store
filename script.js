@@ -50,3 +50,64 @@ document.getElementById('checkoutButton').addEventListener('click',()=>{if(!cart
   window.open(url,'_blank','noopener')});
 document.getElementById('newsletterForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('newsletterMessage').textContent='Thank you! Newsletter signup will be connected when the store backend is set up.';e.target.reset()});
 document.getElementById('year').textContent=new Date().getFullYear();renderProducts();renderCart();
+
+/* CREATEORA SCROLL-CONTROLLED NECKLACE */
+
+(() => {
+  const section = document.getElementById("creationStory");
+  const stage = document.getElementById("creationStage");
+  const label = document.getElementById("creationLabel");
+  const percent = document.getElementById("creationPercent");
+
+  if (!section || !stage) return;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  let ticking = false;
+
+  function updateCreation() {
+    const rect = section.getBoundingClientRect();
+    const scrollable = rect.height + window.innerHeight;
+    const travelled = window.innerHeight - rect.top;
+    const progress = Math.max(0, Math.min(1, travelled / scrollable));
+
+    stage.style.setProperty("--progress", progress.toFixed(3));
+
+    const value = Math.round(progress * 100);
+    percent.textContent = value + "%";
+
+    if (progress < 0.25) {
+      label.textContent = "Gathering the little details";
+    } else if (progress < 0.50) {
+      label.textContent = "Connecting every little piece";
+    } else if (progress < 0.80) {
+      label.textContent = "Bringing the flowers together";
+    } else {
+      label.textContent = "A little beauty is taking shape";
+    }
+
+    stage.classList.toggle("complete", progress > 0.88);
+
+    ticking = false;
+  }
+
+  function requestUpdate() {
+    if (ticking || reducedMotion) return;
+    ticking = true;
+    window.requestAnimationFrame(updateCreation);
+  }
+
+  if (reducedMotion) {
+    stage.style.setProperty("--progress", "1");
+    stage.classList.add("complete");
+    label.textContent = "A beautiful creation";
+    percent.textContent = "100%";
+    return;
+  }
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
+  updateCreation();
+})();
