@@ -340,3 +340,30 @@
     opacity: 1 !important;
   }
 }
+
+/* CREATEORA: REMOVE THE INCORRECT SCREENSHOT BACKGROUND */
+
+.bloom-scene {
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+.bloom-scene > * {
+  display: block !important;
+}
+
+/* Restore the CSS-only 3D flower */
+.bloom-petal {
+  display: block !important;
+  opacity: 0;
+}
+
+.bloom-center,
+.bloom-pearl,
+.bloom-brand,
+.bloom-subtitle {
+  display: block !important;
+}
