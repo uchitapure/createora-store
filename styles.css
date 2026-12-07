@@ -304,3 +304,29 @@
     animation: none !important;
   }
 }
+/* CREATEORA STICKY SCROLL EXPERIENCE */
+
+.creation-story {
+  position: relative;
+  min-height: 220vh;
+  overflow: visible;
+}
+
+.creation-stage {
+  position: sticky;
+  top: 70px;
+  z-index: 2;
+  align-self: flex-start;
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+  .creation-story {
+    min-height: 200vh;
+  }
+
+  .creation-stage {
+    top: 55px;
+    min-height: 440px;
+  }
+}
