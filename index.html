@@ -2,17 +2,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f8f3ed" />
-  <meta name="description" content="Discover thoughtfully curated artificial jewellery, floral accessories and gifts at Createora." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f3ed">
+  <meta name="description" content="Discover thoughtfully curated artificial jewellery, floral accessories and gifts at Createora.">
+
   <title>Createora | Jewellery that tells your story</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css" />
+  <!-- CREATEORA MAIN STYLESHEET -->
+  <link rel="stylesheet" href="./styles.css?v=2">
+
 </head>
 
 <body>
@@ -22,6 +26,7 @@
   </div>
 
   <header class="site-header">
+
     <button class="icon-button menu-toggle" aria-label="Open menu" id="menuToggle">☰</button>
 
     <a class="wordmark" href="#home">createora<span>✳</span></a>
@@ -35,23 +40,27 @@
 
     <div class="header-actions">
       <button class="icon-button" aria-label="Search" id="searchToggle">⌕</button>
+
       <button class="icon-button bag-button" aria-label="Shopping bag" id="cartToggle">
         Bag <span id="cartCount">0</span>
       </button>
     </div>
+
   </header>
 
   <div class="search-panel" id="searchPanel">
-    <input id="searchInput" type="search" placeholder="Search earrings, floral jewellery, gifts..." />
+    <input id="searchInput" type="search" placeholder="Search jewellery and accessories...">
     <button id="closeSearch" aria-label="Close search">×</button>
   </div>
 
   <main id="home">
 
     <!-- THE BLOOM HERO -->
+
     <section class="hero bloom-hero">
 
       <div class="bloom-copy">
+
         <p class="eyebrow">THE ART OF LITTLE DETAILS</p>
 
         <h1>
@@ -71,6 +80,7 @@
         <p class="bloom-caption">
           LITTLE DETAILS. LOVELY STORIES.
         </p>
+
       </div>
 
       <div class="bloom-scene" id="bloomScene">
@@ -103,6 +113,7 @@
     </section>
 
     <!-- TRUST STRIP -->
+
     <section class="trust-strip">
       <div>✳ Curated with care</div>
       <div>◇ Style for every moment</div>
@@ -110,53 +121,77 @@
     </section>
 
     <!-- COLLECTIONS -->
+
     <section class="section categories" id="collections">
 
       <div class="section-heading">
+
         <div>
           <p class="eyebrow">FIND YOUR SOMETHING</p>
           <h2>Shop by <em>mood</em></h2>
         </div>
 
         <a class="text-link" href="#shop">View everything ↗</a>
+
       </div>
 
       <div class="category-grid">
 
         <a class="category-card cat-one" href="#shop" data-category="Floral Jewellery">
-          <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85" alt="Floral-inspired jewellery"/>
+
+          <img
+            src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"
+            alt="Floral-inspired jewellery">
+
           <span>01</span>
+
           <div>
             <h3>Floral jewellery</h3>
             <p>For your beautiful days ↗</p>
           </div>
+
         </a>
 
         <a class="category-card cat-two" href="#shop" data-category="Earrings">
-          <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85" alt="Statement earrings"/>
+
+          <img
+            src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85"
+            alt="Statement earrings">
+
           <span>02</span>
+
           <div>
             <h3>Earrings</h3>
             <p>A little extra sparkle ↗</p>
           </div>
+
         </a>
 
         <a class="category-card cat-three" href="#shop" data-category="Hair Accessories">
-          <img src="https://images.unsplash.com/photo-1523263685509-57c1d050d19b?auto=format&fit=crop&w=900&q=85" alt="Hair accessories"/>
+
+          <img
+            src="https://images.unsplash.com/photo-1523263685509-57c1d050d19b?auto=format&fit=crop&w=900&q=85"
+            alt="Hair accessories">
+
           <span>03</span>
+
           <div>
             <h3>Hair accessories</h3>
             <p>Finishing touches ↗</p>
           </div>
+
         </a>
 
       </div>
+
     </section>
 
     <!-- PRODUCTS -->
+
     <section class="section products-section" id="shop">
 
       <div class="section-heading">
+
         <div>
           <p class="eyebrow">A FEW FAVOURITES</p>
           <h2>Pieces to <em>love</em></h2>
@@ -168,6 +203,7 @@
           <button class="filter" data-filter="Earrings">Earrings</button>
           <button class="filter" data-filter="Hair Accessories">Hair accessories</button>
         </div>
+
       </div>
 
       <div class="product-grid" id="productGrid"></div>
@@ -175,13 +211,19 @@
     </section>
 
     <!-- OUR STORY -->
+
     <section class="story-banner" id="story">
 
       <div class="story-image">
-        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1100&q=85" alt="Delicate jewellery details" />
+
+        <img
+          src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1100&q=85"
+          alt="Delicate jewellery details">
+
       </div>
 
       <div class="story-copy">
+
         <p class="eyebrow">A NOTE FROM CREATEORA</p>
 
         <h2>
@@ -197,11 +239,13 @@
         </p>
 
         <a href="#contact" class="text-link">Get to know us ↗</a>
+
       </div>
 
     </section>
 
     <!-- NEWSLETTER -->
+
     <section class="newsletter">
 
       <p class="eyebrow">A LITTLE NOTE IN YOUR INBOX</p>
@@ -211,8 +255,14 @@
       <p>New finds, styling notes and little reasons to celebrate.</p>
 
       <form id="newsletterForm">
-        <input type="email" placeholder="Your email address" required/>
+
+        <input
+          type="email"
+          placeholder="Your email address"
+          required>
+
         <button type="submit">Sign me up ↗</button>
+
       </form>
 
       <small id="newsletterMessage">
@@ -224,6 +274,7 @@
   </main>
 
   <!-- FOOTER -->
+
   <footer id="contact">
 
     <a class="wordmark footer-logo" href="#home">
@@ -245,24 +296,33 @@
 
   </footer>
 
-  <!-- SHOPPING CART BACKDROP -->
+  <!-- CART BACKDROP -->
+
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
   <!-- SHOPPING CART -->
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+
+  <aside
+    class="cart-drawer"
+    id="cartDrawer"
+    aria-label="Shopping cart"
+    aria-hidden="true">
 
     <div class="drawer-head">
+
       <div>
         <p class="eyebrow">YOUR SELECTION</p>
         <h2>Your bag <span id="drawerCount">(0)</span></h2>
       </div>
 
       <button class="icon-button" id="closeCart" aria-label="Close cart">×</button>
+
     </div>
 
     <div class="cart-items" id="cartItems"></div>
 
     <div class="cart-footer">
+
       <div class="subtotal">
         <span>Subtotal</span>
         <strong id="cartSubtotal">₹0</strong>
@@ -273,14 +333,17 @@
       <button class="button button-dark checkout-button" id="checkoutButton">
         Continue on WhatsApp ↗
       </button>
+
     </div>
 
   </aside>
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+  <!-- EXISTING JAVASCRIPT FILES -->
+
+  <script src="./config.js"></script>
+  <script src="./script.js"></script>
 
 </body>
 </html>
