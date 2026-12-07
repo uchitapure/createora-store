@@ -58,6 +58,122 @@
       <div class="product-grid" id="productGrid"></div>
     </section>
 
+<section class="creation-story" id="creationStory">
+  <div class="creation-intro">
+    <p class="eyebrow">THE ART OF CREATION</p>
+    <h2>Every petal has<br><em>a place.</em></h2>
+    <p>Watch little details come together to create something beautiful.</p>
+    <span class="scroll-hint">SCROLL TO CREATE ↓</span>
+  </div>
+
+  <div class="creation-stage" id="creationStage">
+    <div class="creation-progress">
+      <span id="creationLabel">Gathering the little details</span>
+      <span id="creationPercent">0%</span>
+    </div>
+
+    <svg class="necklace-art" viewBox="0 0 600 440"
+         role="img" aria-label="An illustrated floral bridal necklace being assembled">
+
+      <defs>
+        <radialGradient id="petalPink">
+          <stop offset="0%" stop-color="#fff8f1"/>
+          <stop offset="100%" stop-color="#d99b9b"/>
+        </radialGradient>
+        <radialGradient id="petalCream">
+          <stop offset="0%" stop-color="#fffdf5"/>
+          <stop offset="100%" stop-color="#d9c49f"/>
+        </radialGradient>
+        <linearGradient id="goldChain">
+          <stop stop-color="#e8c77e"/>
+          <stop offset="50%" stop-color="#a87937"/>
+          <stop offset="100%" stop-color="#efd99a"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Golden necklace chain -->
+      <path class="chain-draw"
+        d="M115 65 C125 255 210 335 300 355
+           C390 335 475 255 485 65"
+        fill="none" stroke="url(#goldChain)"
+        stroke-width="5" stroke-linecap="round"/>
+
+      <!-- Pearl details -->
+      <g class="assembly-pearls">
+        <g fill="#fff8e9" stroke="#d5b98d" stroke-width="1.5">
+          <circle cx="132" cy="178" r="7"/>
+          <circle cx="151" cy="222" r="7"/>
+          <circle cx="178" cy="265" r="7"/>
+          <circle cx="215" cy="300" r="7"/>
+          <circle cx="255" cy="325" r="7"/>
+          <circle cx="300" cy="338" r="7"/>
+          <circle cx="345" cy="325" r="7"/>
+          <circle cx="385" cy="300" r="7"/>
+          <circle cx="422" cy="265" r="7"/>
+          <circle cx="449" cy="222" r="7"/>
+          <circle cx="468" cy="178" r="7"/>
+        </g>
+      </g>
+
+      <!-- Left flower -->
+      <g class="assembly-flower flower-left" transform="translate(190 275)">
+        <g fill="url(#petalPink)">
+          <ellipse cy="-16" rx="10" ry="17"/>
+          <ellipse cy="-16" rx="10" ry="17" transform="rotate(60)"/>
+          <ellipse cy="-16" rx="10" ry="17" transform="rotate(120)"/>
+          <ellipse cy="-16" rx="10" ry="17" transform="rotate(180)"/>
+          <ellipse cy="-16" rx="10" ry="17" transform="rotate(240)"/>
+          <ellipse cy="-16" rx="10" ry="17" transform="rotate(300)"/>
+        </g>
+        <circle r="8" fill="#d7ad5e"/>
+      </g>
+
+      <!-- Centre flower -->
+      <g class="assembly-flower flower-centre" transform="translate(300 350)">
+        <g fill="url(#petalCream)">
+          <ellipse cy="-25" rx="16" ry="26"/>
+          <ellipse cy="-25" rx="16" ry="26" transform="rotate(45)"/>
+          <ellipse cy="-25" rx="16" ry="26" transform="rotate(90)"/>
+          <ellipse cy="-25" rx="16" ry="26" transform="rotate(135)"/>
+          <ellipse cy="-25" rx="16" ry="26" transform="rotate(180)"/>
+          <ellipse cy="-25" rx="16" ry="26" transform="rotate(225)"/>
+          <ellipse cy="-25" rx="16" ry="26" transform="rotate(270)"/>
+          <ellipse cy="-25" rx="16" ry="26" transform="rotate(315)"/>
+        </g>
+        <circle r="13" fill="#c69a55"/>
+        <circle r="6" fill="#fff2cf"/>
+      </g>
+
+      <!-- Right flower -->
+      <g class="assembly-flower flower-right" transform="translate(410 275)">
+        <g fill="url(#petalPink)">
+          <ellipse cy="-16" rx="10" ry="17"/>
+          <ellipse cy="-16" rx="10" ry="17" transform="rotate(60)"/>
+          <ellipse cy="-16" rx="10" ry="17" transform="rotate(120)"/>
+          <ellipse cy="-16" rx="10" ry="17" transform="rotate(180)"/>
+          <ellipse cy="-16" rx="10" ry="17" transform="rotate(240)"/>
+          <ellipse cy="-16" rx="10" ry="17" transform="rotate(300)"/>
+        </g>
+        <circle r="8" fill="#d7ad5e"/>
+      </g>
+
+      <!-- Final decorative sparkle -->
+      <g class="assembly-glow" fill="#bd9361">
+        <path d="M300 265 L306 285 L326 291 L306 297 L300 317 L294 297 L274 291 L294 285Z"/>
+        <path d="M215 230 L219 241 L230 245 L219 249 L215 260 L211 249 L200 245 L211 241Z"/>
+        <path d="M385 230 L389 241 L400 245 L389 249 L385 260 L381 249 L370 245 L381 241Z"/>
+      </g>
+    </svg>
+
+    <div class="creation-finish">
+      <span>✳</span>
+      <h3>And just like that,<br><em>beauty comes together.</em></h3>
+      <p>Little details. Lovely stories. Createora.</p>
+      <a href="#shop" class="button button-dark">Discover our collection ↗</a>
+    </div>
+  </div>
+</section>
+
     <section class="story-banner" id="story"><div class="story-image"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1100&q=85" alt="Delicate jewellery details" /></div><div class="story-copy"><p class="eyebrow">A NOTE FROM CREATEORA</p><h2>Beauty lives in<br><em>the little things.</em></h2><p>Createora is about finding joy in the details. From a thoughtful gift to the finishing touch on your favourite outfit, we bring together pieces that help you express your own kind of beautiful.</p><a href="#contact" class="text-link">Get to know us ↗</a></div></section>
 
     <section class="newsletter"><p class="eyebrow">A LITTLE NOTE IN YOUR INBOX</p><h2>Stay in the <em>loop.</em></h2><p>New finds, styling notes and little reasons to celebrate.</p><form id="newsletterForm"><input type="email" placeholder="Your email address" required/><button type="submit">Sign me up ↗</button></form><small id="newsletterMessage">No spam. Just lovely things.</small></section>
