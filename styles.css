@@ -96,3 +96,44 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* CREATEORA MOBILE ANIMATIONS */
+
+@media (max-width: 768px) {
+
+  .product-card img,
+  .product-image img {
+    animation: mobileJewelleryFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes mobileJewelleryFloat {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-4px) scale(1.015);
+    }
+  }
+
+  .hero-art {
+    animation: mobileHeroFloat 6s ease-in-out infinite;
+  }
+
+  @keyframes mobileHeroFloat {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+}
+
+/* Disable movement for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .product-card img,
+  .product-image img,
+  .hero-art {
+    animation: none !important;
+  }
+}
