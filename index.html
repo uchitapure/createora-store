@@ -5,345 +5,324 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f8f3ed">
-  <meta name="description" content="Discover thoughtfully curated artificial jewellery, floral accessories and gifts at Createora.">
-
-  <title>Createora | Jewellery that tells your story</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <!-- CREATEORA MAIN STYLESHEET -->
-  <link rel="stylesheet" href="./styles.css?v=2">
-
+  <title>Createora | Jewellery & Beautiful Details</title>
+  <link rel="stylesheet" href="./styles.css?v=3">
 </head>
-
 <body>
 
   <div class="announcement">
-    A little sparkle goes a long way · Welcome to Createora
+    LITTLE DETAILS. LOVELY STORIES. <span>✳</span> MADE TO MAKE YOU SMILE
   </div>
 
   <header class="site-header">
+    <a href="#" class="logo">createora<span>✳</span></a>
 
-    <button class="icon-button menu-toggle" aria-label="Open menu" id="menuToggle">☰</button>
-
-    <a class="wordmark" href="#home">createora<span>✳</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
 
     <nav class="main-nav" id="mainNav">
-      <a href="#shop">Shop all</a>
-      <a href="#collections">Collections</a>
-      <a href="#story">Our story</a>
-      <a href="#contact">Contact</a>
+      <a href="#home">Home</a>
+      <a href="#categories">Collections</a>
+      <a href="#shop">Shop</a>
+      <a href="#our-story">Our Story</a>
     </nav>
 
     <div class="header-actions">
-      <button class="icon-button" aria-label="Search" id="searchToggle">⌕</button>
-
-      <button class="icon-button bag-button" aria-label="Shopping bag" id="cartToggle">
-        Bag <span id="cartCount">0</span>
-      </button>
+      <button id="searchToggle" aria-label="Search">⌕</button>
+      <button id="cartToggle" aria-label="Shopping cart">Bag (<span id="cartCount">0</span>)</button>
     </div>
-
   </header>
 
   <div class="search-panel" id="searchPanel">
-    <input id="searchInput" type="search" placeholder="Search jewellery and accessories...">
+    <input id="searchInput" type="search" placeholder="Search jewellery...">
     <button id="closeSearch" aria-label="Close search">×</button>
   </div>
 
-  <main id="home">
-
-    <!-- THE BLOOM HERO -->
-
-    <section class="hero bloom-hero">
-
+  <main>
+    <!-- HERO -->
+    <section class="hero bloom-hero" id="home">
       <div class="bloom-copy">
-
         <p class="eyebrow">THE ART OF LITTLE DETAILS</p>
-
-        <h1>
-          Beauty begins<br>
-          with a <em>bloom.</em>
-        </h1>
-
-        <p class="hero-text">
-          Thoughtfully curated jewellery and accessories
-          for your most beautiful moments.
-        </p>
-
-        <a class="button button-dark" href="#shop">
-          Explore the collection <span>↗</span>
-        </a>
-
-        <p class="bloom-caption">
-          LITTLE DETAILS. LOVELY STORIES.
-        </p>
-
+        <h1>Beauty begins<br>with a <em>bloom.</em></h1>
+        <p class="hero-text">Thoughtfully curated jewellery and accessories for your most beautiful moments.</p>
+        <a class="button button-dark" href="#shop">Explore the collection <span>↗</span></a>
+        <p class="bloom-caption">LITTLE DETAILS. LOVELY STORIES.</p>
       </div>
 
       <div class="bloom-scene" id="bloomScene">
-
         <div class="bloom-orbit orbit-one"></div>
         <div class="bloom-orbit orbit-two"></div>
-
-        <div class="bloom-petal petal-one"></div>
-        <div class="bloom-petal petal-two"></div>
-        <div class="bloom-petal petal-three"></div>
-        <div class="bloom-petal petal-four"></div>
-        <div class="bloom-petal petal-five"></div>
-
-        <div class="bloom-center"></div>
-
-        <div class="bloom-pearl pearl-one"></div>
-        <div class="bloom-pearl pearl-two"></div>
-        <div class="bloom-pearl pearl-three"></div>
-
-        <div class="bloom-brand">
-          createora<span>✳</span>
+        <div class="hero-flower">
+          <div class="hero-petal p1"></div>
+          <div class="hero-petal p2"></div>
+          <div class="hero-petal p3"></div>
+          <div class="hero-petal p4"></div>
+          <div class="hero-petal p5"></div>
+          <div class="hero-petal p6"></div>
+          <div class="hero-petal p7"></div>
+          <div class="hero-petal p8"></div>
+          <div class="hero-flower-center"></div>
         </div>
-
-        <p class="bloom-subtitle">
-          A WORLD OF BEAUTIFUL DETAILS
-        </p>
-
+        <div class="floating-pearl pearl-a"></div>
+        <div class="floating-pearl pearl-b"></div>
+        <div class="floating-pearl pearl-c"></div>
+        <div class="bloom-brand">createora<span>✳</span></div>
+        <p class="bloom-subtitle">A WORLD OF BEAUTIFUL DETAILS</p>
       </div>
-
     </section>
 
-    <!-- TRUST STRIP -->
+    <!-- SCROLL TRANSFORMATION -->
+    <section class="jewellery-journey" id="jewelleryJourney">
+      <div class="journey-sticky">
+        <div class="journey-heading">
+          <p class="eyebrow">THE MAGIC OF CREATION</p>
+          <h2 id="journeyTitle">A flower becomes<br><em>something beautiful.</em></h2>
+          <p id="journeyDescription">Every beautiful creation starts with one little bloom.</p>
+        </div>
+
+        <div class="journey-art">
+          <svg id="journeySvg" viewBox="0 0 600 500" role="img" aria-label="Flower transforming into jewellery">
+            <defs>
+              <radialGradient id="journeyPetal">
+                <stop offset="0%" stop-color="#fffaf4"/>
+                <stop offset="65%" stop-color="#e8b6b2"/>
+                <stop offset="100%" stop-color="#bd7d83"/>
+              </radialGradient>
+              <radialGradient id="journeyGold">
+                <stop offset="0%" stop-color="#fff1bd"/>
+                <stop offset="50%" stop-color="#d6ad60"/>
+                <stop offset="100%" stop-color="#94652d"/>
+              </radialGradient>
+              <radialGradient id="journeyPearl">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="70%" stop-color="#f1dfc6"/>
+                <stop offset="100%" stop-color="#bba184"/>
+              </radialGradient>
+            </defs>
+
+            <!-- FLOWER -->
+            <g class="journey-object object-flower">
+              <g transform="translate(300 235)">
+                <g fill="url(#journeyPetal)" stroke="#fff5ed" stroke-width="2">
+                  <ellipse cy="-65" rx="31" ry="67"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(45)"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(90)"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(135)"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(180)"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(225)"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(270)"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(315)"/>
+                </g>
+                <circle r="32" fill="url(#journeyGold)"/>
+                <circle r="13" fill="url(#journeyPearl)"/>
+              </g>
+            </g>
+
+            <!-- EARRINGS -->
+            <g class="journey-object object-earrings">
+              <g transform="translate(210 180)">
+                <path d="M0 -75 Q-35 -115 0 -130 Q35 -115 0 -75" fill="none" stroke="url(#journeyGold)" stroke-width="7"/>
+                <path d="M0 -75 L0 -45" stroke="url(#journeyGold)" stroke-width="5"/>
+                <g transform="translate(0 25) scale(.48)">
+                  <g fill="url(#journeyPetal)">
+                    <ellipse cy="-65" rx="31" ry="67"/>
+                    <ellipse cy="-65" rx="31" ry="67" transform="rotate(60)"/>
+                    <ellipse cy="-65" rx="31" ry="67" transform="rotate(120)"/>
+                    <ellipse cy="-65" rx="31" ry="67" transform="rotate(180)"/>
+                    <ellipse cy="-65" rx="31" ry="67" transform="rotate(240)"/>
+                    <ellipse cy="-65" rx="31" ry="67" transform="rotate(300)"/>
+                  </g>
+                  <circle r="25" fill="url(#journeyGold)"/>
+                  <circle r="11" fill="url(#journeyPearl)"/>
+                </g>
+                <circle cx="0" cy="90" r="10" fill="url(#journeyPearl)"/>
+              </g>
+
+              <g transform="translate(390 180)">
+                <path d="M0 -75 Q-35 -115 0 -130 Q35 -115 0 -75" fill="none" stroke="url(#journeyGold)" stroke-width="7"/>
+                <path d="M0 -75 L0 -45" stroke="url(#journeyGold)" stroke-width="5"/>
+                <g transform="translate(0 25) scale(.48)">
+                  <g fill="url(#journeyPetal)">
+                    <ellipse cy="-65" rx="31" ry="67"/>
+                    <ellipse cy="-65" rx="31" ry="67" transform="rotate(60)"/>
+                    <ellipse cy="-65" rx="31" ry="67" transform="rotate(120)"/>
+                    <ellipse cy="-65" rx="31" ry="67" transform="rotate(180)"/>
+                    <ellipse cy="-65" rx="31" ry="67" transform="rotate(240)"/>
+                    <ellipse cy="-65" rx="31" ry="67" transform="rotate(300)"/>
+                  </g>
+                  <circle r="25" fill="url(#journeyGold)"/>
+                  <circle r="11" fill="url(#journeyPearl)"/>
+                </g>
+                <circle cx="0" cy="90" r="10" fill="url(#journeyPearl)"/>
+              </g>
+            </g>
+
+            <!-- BANGLE -->
+            <g class="journey-object object-bangle">
+              <ellipse cx="300" cy="245" rx="155" ry="145" fill="none" stroke="url(#journeyGold)" stroke-width="15"/>
+              <ellipse cx="300" cy="245" rx="142" ry="132" fill="none" stroke="#f5dfac" stroke-width="3"/>
+              <g transform="translate(300 100) scale(.38)">
+                <g fill="url(#journeyPetal)">
+                  <ellipse cy="-65" rx="31" ry="67"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(60)"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(120)"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(180)"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(240)"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(300)"/>
+                </g>
+                <circle r="25" fill="url(#journeyGold)"/>
+              </g>
+            </g>
+
+            <!-- NECKLACE -->
+            <g class="journey-object object-necklace">
+              <path d="M90 80 C95 360 205 410 300 420 C395 410 505 360 510 80" fill="none" stroke="url(#journeyGold)" stroke-width="10"/>
+              <path d="M100 100 C120 330 215 385 300 395 C385 385 480 330 500 100" fill="none" stroke="#f4dca8" stroke-width="3"/>
+              <g fill="url(#journeyPearl)">
+                <circle cx="120" cy="240" r="11"/>
+                <circle cx="150" cy="305" r="11"/>
+                <circle cx="200" cy="350" r="11"/>
+                <circle cx="250" cy="382" r="11"/>
+                <circle cx="350" cy="382" r="11"/>
+                <circle cx="400" cy="350" r="11"/>
+                <circle cx="450" cy="305" r="11"/>
+                <circle cx="480" cy="240" r="11"/>
+              </g>
+              <g transform="translate(300 390) scale(.5)">
+                <g fill="url(#journeyPetal)">
+                  <ellipse cy="-65" rx="31" ry="67"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(60)"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(120)"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(180)"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(240)"/>
+                  <ellipse cy="-65" rx="31" ry="67" transform="rotate(300)"/>
+                </g>
+                <circle r="25" fill="url(#journeyGold)"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="journey-progress">
+          <span id="journeyStep">01 / 04</span>
+          <span>SCROLL TO DISCOVER ↓</span>
+        </div>
+      </div>
+    </section>
 
     <section class="trust-strip">
-      <div>✳ Curated with care</div>
-      <div>◇ Style for every moment</div>
-      <div>♡ Made for gifting</div>
+      <span>✳ THOUGHTFULLY CURATED</span>
+      <span>✳ BEAUTIFUL DETAILS</span>
+      <span>✳ MADE FOR YOUR MOMENTS</span>
     </section>
 
-    <!-- COLLECTIONS -->
-
-    <section class="section categories" id="collections">
-
+    <!-- CATEGORIES -->
+    <section class="section categories-section" id="categories">
       <div class="section-heading">
-
-        <div>
-          <p class="eyebrow">FIND YOUR SOMETHING</p>
-          <h2>Shop by <em>mood</em></h2>
-        </div>
-
-        <a class="text-link" href="#shop">View everything ↗</a>
-
+        <p class="eyebrow">FIND YOUR FAVOURITE</p>
+        <h2>Explore our <em>collections</em></h2>
       </div>
 
       <div class="category-grid">
-
-        <a class="category-card cat-one" href="#shop" data-category="Floral Jewellery">
-
-          <img
-            src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"
-            alt="Floral-inspired jewellery">
-
-          <span>01</span>
-
-          <div>
-            <h3>Floral jewellery</h3>
-            <p>For your beautiful days ↗</p>
-          </div>
-
+        <a href="#shop" class="category-card" data-filter="Floral Jewellery">
+          <div class="category-art category-floral">✿</div>
+          <h3>Floral Jewellery</h3>
+          <span>Explore collection ↗</span>
         </a>
-
-        <a class="category-card cat-two" href="#shop" data-category="Earrings">
-
-          <img
-            src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85"
-            alt="Statement earrings">
-
-          <span>02</span>
-
-          <div>
-            <h3>Earrings</h3>
-            <p>A little extra sparkle ↗</p>
-          </div>
-
+        <a href="#shop" class="category-card" data-filter="Earrings">
+          <div class="category-art category-earrings">◉</div>
+          <h3>Earrings</h3>
+          <span>Explore collection ↗</span>
         </a>
-
-        <a class="category-card cat-three" href="#shop" data-category="Hair Accessories">
-
-          <img
-            src="https://images.unsplash.com/photo-1523263685509-57c1d050d19b?auto=format&fit=crop&w=900&q=85"
-            alt="Hair accessories">
-
-          <span>03</span>
-
-          <div>
-            <h3>Hair accessories</h3>
-            <p>Finishing touches ↗</p>
-          </div>
-
+        <a href="#shop" class="category-card" data-filter="Hair Accessories">
+          <div class="category-art category-hair">❀</div>
+          <h3>Hair Accessories</h3>
+          <span>Explore collection ↗</span>
         </a>
-
+        <a href="#shop" class="category-card" data-filter="All">
+          <div class="category-art category-all">✧</div>
+          <h3>All Collections</h3>
+          <span>Explore collection ↗</span>
+        </a>
       </div>
-
     </section>
 
     <!-- PRODUCTS -->
-
-    <section class="section products-section" id="shop">
-
+    <section class="section shop-section" id="shop">
       <div class="section-heading">
+        <p class="eyebrow">A LITTLE SOMETHING SPECIAL</p>
+        <h2>Our <em>favourites</em></h2>
+        <p>Beautiful pieces to make every moment feel special.</p>
+      </div>
 
-        <div>
-          <p class="eyebrow">A FEW FAVOURITES</p>
-          <h2>Pieces to <em>love</em></h2>
+      <div class="shop-toolbar">
+        <div class="filter-buttons" id="filterButtons">
+          <button class="filter-btn active" data-category="All">All</button>
+          <button class="filter-btn" data-category="Floral Jewellery">Floral Jewellery</button>
+          <button class="filter-btn" data-category="Earrings">Earrings</button>
+          <button class="filter-btn" data-category="Hair Accessories">Hair Accessories</button>
         </div>
-
-        <div class="filters">
-          <button class="filter active" data-filter="All">All pieces</button>
-          <button class="filter" data-filter="Floral Jewellery">Floral</button>
-          <button class="filter" data-filter="Earrings">Earrings</button>
-          <button class="filter" data-filter="Hair Accessories">Hair accessories</button>
-        </div>
-
+        <span id="productCount"></span>
       </div>
 
       <div class="product-grid" id="productGrid"></div>
-
     </section>
 
-    <!-- OUR STORY -->
-
-    <section class="story-banner" id="story">
-
-      <div class="story-image">
-
-        <img
-          src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1100&q=85"
-          alt="Delicate jewellery details">
-
+    <!-- STORY -->
+    <section class="story-section" id="our-story">
+      <div class="story-decoration">✿</div>
+      <div class="story-content">
+        <p class="eyebrow">A LITTLE ABOUT US</p>
+        <h2>Beauty lives in<br><em>the little details.</em></h2>
+        <p>Createora is a celebration of creativity, thoughtful details and the joy of finding something that feels uniquely yours.</p>
+        <a href="#shop" class="button button-dark">Discover Createora ↗</a>
       </div>
-
-      <div class="story-copy">
-
-        <p class="eyebrow">A NOTE FROM CREATEORA</p>
-
-        <h2>
-          Beauty lives in<br>
-          <em>the little things.</em>
-        </h2>
-
-        <p>
-          Createora is about finding joy in the details.
-          From a thoughtful gift to the finishing touch on
-          your favourite outfit, we bring together pieces
-          that help you express your own kind of beautiful.
-        </p>
-
-        <a href="#contact" class="text-link">Get to know us ↗</a>
-
-      </div>
-
     </section>
 
     <!-- NEWSLETTER -->
-
-    <section class="newsletter">
-
-      <p class="eyebrow">A LITTLE NOTE IN YOUR INBOX</p>
-
-      <h2>Stay in the <em>loop.</em></h2>
-
-      <p>New finds, styling notes and little reasons to celebrate.</p>
-
+    <section class="newsletter-section">
+      <p class="eyebrow">STAY IN THE LOOP</p>
+      <h2>A little beauty in your <em>inbox.</em></h2>
+      <p>Get updates about new collections and special offers.</p>
       <form id="newsletterForm">
-
-        <input
-          type="email"
-          placeholder="Your email address"
-          required>
-
-        <button type="submit">Sign me up ↗</button>
-
+        <input type="email" id="newsletterEmail" placeholder="Your email address" required>
+        <button type="submit">Join us ↗</button>
       </form>
-
-      <small id="newsletterMessage">
-        No spam. Just lovely things.
-      </small>
-
+      <p id="newsletterMessage"></p>
     </section>
-
   </main>
 
-  <!-- FOOTER -->
-
-  <footer id="contact">
-
-    <a class="wordmark footer-logo" href="#home">
-      createora<span>✳</span>
-    </a>
-
+  <footer class="site-footer">
+    <a href="#" class="logo">createora<span>✳</span></a>
     <p>Little details. Lovely stories.</p>
-
     <div class="footer-links">
+      <a href="#home">Home</a>
       <a href="#shop">Shop</a>
-      <a href="#story">Our story</a>
-      <a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a>
-      <a href="mailto:hello@createora.in">Email us ↗</a>
+      <a href="#our-story">Our Story</a>
     </div>
-
-    <small>
-      © <span id="year"></span> Createora. All rights reserved.
-    </small>
-
+    <p class="copyright">© <span id="year"></span> Createora. All rights reserved.</p>
   </footer>
 
-  <!-- CART BACKDROP -->
-
+  <!-- CART DRAWER -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-  <!-- SHOPPING CART -->
-
-  <aside
-    class="cart-drawer"
-    id="cartDrawer"
-    aria-label="Shopping cart"
-    aria-hidden="true">
-
-    <div class="drawer-head">
-
-      <div>
-        <p class="eyebrow">YOUR SELECTION</p>
-        <h2>Your bag <span id="drawerCount">(0)</span></h2>
-      </div>
-
-      <button class="icon-button" id="closeCart" aria-label="Close cart">×</button>
-
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h2>Your Bag (<span id="drawerCount">0</span>)</h2>
+      <button id="closeCart" aria-label="Close cart">×</button>
     </div>
-
     <div class="cart-items" id="cartItems"></div>
-
     <div class="cart-footer">
-
-      <div class="subtotal">
+      <div class="subtotal-row">
         <span>Subtotal</span>
         <strong id="cartSubtotal">₹0</strong>
       </div>
-
-      <p>Shipping and any applicable offers are calculated at checkout.</p>
-
-      <button class="button button-dark checkout-button" id="checkoutButton">
-        Continue on WhatsApp ↗
-      </button>
-
+      <p>Shipping and other charges, if applicable, are confirmed on WhatsApp.</p>
+      <button class="checkout-button" id="checkoutButton">Checkout on WhatsApp ↗</button>
     </div>
-
   </aside>
 
-  <div class="toast" id="toast" role="status"></div>
-
-  <!-- EXISTING JAVASCRIPT FILES -->
+  <div class="toast" id="toast"></div>
 
   <script src="./config.js"></script>
-  <script src="./script.js"></script>
-
+  <script src="./script.js?v=3"></script>
 </body>
 </html>
