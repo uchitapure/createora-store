@@ -210,7 +210,6 @@ function changeQuantity(id, change) {
 
 function removeFromCart(id) {
   cart = cart.filter(item => item.id !== id);
-
   saveCart();
   renderCart();
 }
@@ -383,90 +382,95 @@ $("#newsletterForm")?.addEventListener("submit", event => {
 });
 
 /* ==========================================
-   CONTINUOUS SCROLL JEWELLERY ANIMATION
+   SCROLL JEWELLERY JOURNEY
 
-   Flower -> Earrings -> Bangle -> Necklace
+   Home: Flower, centre
+   Collections: Earrings, left
+   Shop: Bangle, right
+   Our Story: Necklace, left
 
-   The animation is linked to actual sections.
-   It moves smoothly down the screen.
+   Scroll down = forward
+   Scroll up = reverse
 ========================================== */
 
 const journeyStages = [
-  {
-    section: "home",
-    object: "object-flower"
-  },
-  {
-    section: "categories",
-    object: "object-earrings"
-  },
-  {
-    section: "shop",
-    object: "object-bangle"
-  },
-  {
-    section: "our-story",
-    object: "object-necklace"
-  }
+  { section: "home", object: "object-flower", x: 50 },
+  { section: "categories", object: "object-earrings", x: 15 },
+  { section: "shop", object: "object-bangle", x: 85 },
+  { section: "our-story", object: "object-necklace", x: 15 }
 ];
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
 
 function updateJourney() {
   const journey = document.querySelector(".journey-sticky");
-
   if (!journey) return;
 
-  const anchor = window.innerHeight * 0.5;
+  const anchor = window.scrollY + window.innerHeight * 0.5;
 
-  let activeStage = journeyStages[0];
-  let activeRect = null;
-
-  for (const stage of journeyStages) {
+  const points = journeyStages.map(stage => {
     const section = document.getElementById(stage.section);
 
-    if (!section) continue;
+    if (!section) return null;
 
-    const rect = section.getBoundingClientRect();
+    return {
+      ...stage,
+      y: window.scrollY + section.getBoundingClientRect().top
+    };
+  }).filter(Boolean);
 
-    if (rect.top <= anchor) {
-      activeStage = stage;
-      activeRect = rect;
+  if (!points.length) return;
+
+  let leftPoint = points[0];
+  let rightPoint = points[points.length - 1];
+
+  for (let i = 0; i < points.length; i++) {
+    if (points[i].y <= anchor) {
+      leftPoint = points[i];
+    }
+
+    if (points[i].y > anchor) {
+      rightPoint = points[i];
+      break;
     }
   }
 
-  /* Find the active jewellery object */
+  const distance = rightPoint.y - leftPoint.y;
 
+  const progress = distance > 0
+    ? clamp((anchor - leftPoint.y) / distance, 0, 1)
+    : 0;
+
+  const x = leftPoint.x +
+    (rightPoint.x - leftPoint.x) * progress;
+
+  /* Horizontal movement */
+  journey.style.setProperty("left", `${x}%`, "important");
+  journey.style.setProperty("right", "auto", "important");
+  journey.style.setProperty("top", "42vh", "important");
+  journey.style.setProperty("transform", "translateX(-50%)", "important");
+
+  /* Find current jewellery stage */
+  let activeStage = points[0];
+
+  for (const point of points) {
+    if (point.y <= anchor) {
+      activeStage = point;
+    }
+  }
+
+  /* Transform the flower into jewellery */
   document.querySelectorAll(".journey-object").forEach(object => {
     object.classList.toggle(
       "active",
       object.classList.contains(activeStage.object)
     );
   });
-
-  /* Move the object gradually down during each section */
-
-  if (activeRect) {
-    const activeSection = document.getElementById(activeStage.section);
-
-    const progress = Math.max(
-      0,
-      Math.min(
-        1,
-        (anchor - activeRect.top) / Math.max(activeSection.offsetHeight, 1)
-      )
-    );
-
-    const startPosition = 12;
-    const endPosition = 68;
-
-    const topPosition =
-      startPosition + (endPosition - startPosition) * progress;
-
-    journey.style.top = `${topPosition}vh`;
-  }
 }
 
-/* Smooth scroll event handling */
-
+/* Efficient scroll handling */
 let journeyFrame = null;
 
 function requestJourneyUpdate() {
@@ -478,11 +482,9 @@ function requestJourneyUpdate() {
   });
 }
 
-window.addEventListener(
-  "scroll",
-  requestJourneyUpdate,
-  { passive: true }
-);
+window.addEventListener("scroll", requestJourneyUpdate, {
+  passive: true
+});
 
 window.addEventListener("resize", requestJourneyUpdate);
 
