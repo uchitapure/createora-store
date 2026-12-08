@@ -2,7 +2,11 @@
 /* ==========================================
    CREATEORA - COMPLETE WEBSITE JAVASCRIPT
    Products + Cart + Search + WhatsApp
-   Continuous Scroll Jewellery Animation
+   Scrolling Flower-to-Jewellery Journey
+========================================== */
+
+/* ==========================================
+   1. PRODUCT DATABASE
 ========================================== */
 
 const products = [
@@ -23,6 +27,11 @@ let activeCategory = "All";
 let searchTerm = "";
 
 const $ = selector => document.querySelector(selector);
+
+
+/* ==========================================
+   2. BASIC FUNCTIONS
+========================================== */
 
 function loadCart() {
   try {
@@ -55,8 +64,9 @@ function showToast(message) {
   }, 2200);
 }
 
+
 /* ==========================================
-   PRODUCT DISPLAY
+   3. PRODUCT DISPLAY
 ========================================== */
 
 function renderProducts() {
@@ -95,6 +105,7 @@ function renderProducts() {
         <h3>${product.name}</h3>
         <div class="product-price">${formatPrice(product.price)}</div>
         <div class="product-category">${product.category}</div>
+
         <button class="add-button" data-add="${product.id}">
           ADD TO BAG +
         </button>
@@ -103,8 +114,9 @@ function renderProducts() {
   `).join("");
 }
 
+
 /* ==========================================
-   SHOPPING CART
+   4. SHOPPING CART
 ========================================== */
 
 function updateCartCount() {
@@ -113,8 +125,13 @@ function updateCartCount() {
     0
   );
 
-  if ($("#cartCount")) $("#cartCount").textContent = total;
-  if ($("#drawerCount")) $("#drawerCount").textContent = total;
+  if ($("#cartCount")) {
+    $("#cartCount").textContent = total;
+  }
+
+  if ($("#drawerCount")) {
+    $("#drawerCount").textContent = total;
+  }
 }
 
 function renderCart() {
@@ -142,6 +159,7 @@ function renderCart() {
 
   container.innerHTML = cart.map(item => {
     const product = products.find(p => p.id === item.id);
+
     if (!product) return "";
 
     subtotal += product.price * item.quantity;
@@ -191,6 +209,7 @@ function addToCart(id) {
 
   saveCart();
   renderCart();
+
   showToast(`${product.name} added to your bag`);
 }
 
@@ -210,6 +229,7 @@ function changeQuantity(id, change) {
 
 function removeFromCart(id) {
   cart = cart.filter(item => item.id !== id);
+
   saveCart();
   renderCart();
 }
@@ -217,17 +237,20 @@ function removeFromCart(id) {
 function openCart() {
   $("#cartDrawer")?.classList.add("open");
   $("#drawerBackdrop")?.classList.add("open");
+
   document.body.style.overflow = "hidden";
 }
 
 function closeCart() {
   $("#cartDrawer")?.classList.remove("open");
   $("#drawerBackdrop")?.classList.remove("open");
+
   document.body.style.overflow = "";
 }
 
+
 /* ==========================================
-   WHATSAPP CHECKOUT
+   5. WHATSAPP CHECKOUT
 ========================================== */
 
 function checkoutWhatsApp() {
@@ -270,8 +293,9 @@ function checkoutWhatsApp() {
   );
 }
 
+
 /* ==========================================
-   CATEGORY FILTERS
+   6. CATEGORY FILTERS
 ========================================== */
 
 function setCategory(category) {
@@ -289,7 +313,10 @@ function setCategory(category) {
 
 $("#filterButtons")?.addEventListener("click", event => {
   const button = event.target.closest("[data-category]");
-  if (button) setCategory(button.dataset.category);
+
+  if (button) {
+    setCategory(button.dataset.category);
+  }
 });
 
 document.querySelectorAll("[data-filter]").forEach(card => {
@@ -298,8 +325,9 @@ document.querySelectorAll("[data-filter]").forEach(card => {
   });
 });
 
+
 /* ==========================================
-   PRODUCT AND CART EVENTS
+   7. PRODUCT AND CART EVENTS
 ========================================== */
 
 $("#productGrid")?.addEventListener("click", event => {
@@ -331,8 +359,9 @@ $("#closeCart")?.addEventListener("click", closeCart);
 $("#drawerBackdrop")?.addEventListener("click", closeCart);
 $("#checkoutButton")?.addEventListener("click", checkoutWhatsApp);
 
+
 /* ==========================================
-   SEARCH
+   8. SEARCH
 ========================================== */
 
 $("#searchToggle")?.addEventListener("click", () => {
@@ -349,8 +378,9 @@ $("#searchInput")?.addEventListener("input", event => {
   renderProducts();
 });
 
+
 /* ==========================================
-   MOBILE NAVIGATION
+   9. MOBILE NAVIGATION
 ========================================== */
 
 $("#menuToggle")?.addEventListener("click", () => {
@@ -363,8 +393,9 @@ document.querySelectorAll("#mainNav a").forEach(link => {
   });
 });
 
+
 /* ==========================================
-   NEWSLETTER
+   10. NEWSLETTER
 ========================================== */
 
 $("#newsletterForm")?.addEventListener("submit", event => {
@@ -381,23 +412,40 @@ $("#newsletterForm")?.addEventListener("submit", event => {
   event.target.reset();
 });
 
+
 /* ==========================================
-   SCROLL JEWELLERY JOURNEY
+   11. SCROLL JEWELLERY JOURNEY
 
-   Home: Flower, centre
-   Collections: Earrings, left
-   Shop: Bangle, right
-   Our Story: Necklace, left
+   HOME       = FLOWER   = CENTRE
+   COLLECTION = EARRINGS = LEFT
+   SHOP       = BANGLE   = RIGHT
+   OUR STORY  = NECKLACE = LEFT
 
-   Scroll down = forward
-   Scroll up = reverse
+   Down scroll = forward journey
+   Up scroll   = reverse journey
 ========================================== */
 
 const journeyStages = [
-  { section: "home", object: "object-flower", x: 50 },
-  { section: "categories", object: "object-earrings", x: 15 },
-  { section: "shop", object: "object-bangle", x: 85 },
-  { section: "our-story", object: "object-necklace", x: 15 }
+  {
+    section: "home",
+    object: "object-flower",
+    x: 70
+  },
+  {
+    section: "categories",
+    object: "object-earrings",
+    x: 35
+  },
+  {
+    section: "shop",
+    object: "object-bangle",
+    x: 85
+  },
+  {
+    section: "our-story",
+    object: "object-necklace",
+    x: 35
+  }
 ];
 
 function clamp(value, min, max) {
@@ -406,71 +454,113 @@ function clamp(value, min, max) {
 
 function updateJourney() {
   const journey = document.querySelector(".journey-sticky");
+
   if (!journey) return;
 
-  const anchor = window.scrollY + window.innerHeight * 0.5;
+  const isMobile = window.innerWidth <= 800;
+
+  /*
+    Find the actual starting positions of each section.
+    Use scrollY as the reference so the flower starts
+    in the circle at the top of the homepage.
+  */
 
   const points = journeyStages.map(stage => {
     const section = document.getElementById(stage.section);
 
     if (!section) return null;
 
+    let x = stage.x;
+
+    if (isMobile) {
+      const mobilePositions = [50, 25, 75, 25];
+      const stageIndex = journeyStages.indexOf(stage);
+      x = mobilePositions[stageIndex];
+    }
+
     return {
       ...stage,
+      x,
       y: window.scrollY + section.getBoundingClientRect().top
     };
   }).filter(Boolean);
 
   if (!points.length) return;
 
-  let leftPoint = points[0];
-  let rightPoint = points[points.length - 1];
+  const scrollPosition = window.scrollY;
+
+  /*
+    Identify the current section and next section.
+  */
+
+  let currentIndex = 0;
 
   for (let i = 0; i < points.length; i++) {
-    if (points[i].y <= anchor) {
-      leftPoint = points[i];
-    }
-
-    if (points[i].y > anchor) {
-      rightPoint = points[i];
-      break;
+    if (scrollPosition >= points[i].y) {
+      currentIndex = i;
     }
   }
 
-  const distance = rightPoint.y - leftPoint.y;
+  const currentPoint = points[currentIndex];
+  const nextPoint = points[Math.min(currentIndex + 1, points.length - 1)];
 
-  const progress = distance > 0
-    ? clamp((anchor - leftPoint.y) / distance, 0, 1)
-    : 0;
+  /*
+    Calculate smooth horizontal movement between sections.
+  */
 
-  const x = leftPoint.x +
-    (rightPoint.x - leftPoint.x) * progress;
+  let progress = 0;
 
-  /* Horizontal movement */
-  journey.style.setProperty("left", `${x}%`, "important");
+  if (nextPoint.y > currentPoint.y) {
+    progress = clamp(
+      (scrollPosition - currentPoint.y) /
+      (nextPoint.y - currentPoint.y),
+      0,
+      1
+    );
+  }
+
+  const horizontalPosition =
+    currentPoint.x +
+    (nextPoint.x - currentPoint.x) * progress;
+
+  /*
+    Keep the artwork aligned with the circle.
+    The fixed container is positioned independently
+    from the original hero illustration.
+  */
+
+  journey.style.setProperty(
+    "left",
+    `${horizontalPosition}%`,
+    "important"
+  );
+
   journey.style.setProperty("right", "auto", "important");
   journey.style.setProperty("top", "42vh", "important");
-  journey.style.setProperty("transform", "translateX(-50%)", "important");
+  journey.style.setProperty(
+    "transform",
+    "translateX(-50%)",
+    "important"
+  );
 
-  /* Find current jewellery stage */
-  let activeStage = points[0];
+  /*
+    Show the correct jewellery object.
+    The CSS transition handles the transformation.
+  */
 
-  for (const point of points) {
-    if (point.y <= anchor) {
-      activeStage = point;
-    }
-  }
-
-  /* Transform the flower into jewellery */
   document.querySelectorAll(".journey-object").forEach(object => {
     object.classList.toggle(
       "active",
-      object.classList.contains(activeStage.object)
+      object.classList.contains(currentPoint.object)
     );
   });
 }
 
-/* Efficient scroll handling */
+
+/* ==========================================
+   12. SMOOTH SCROLL PERFORMANCE
+========================================== */
+
 let journeyFrame = null;
 
 function requestJourneyUpdate() {
@@ -482,14 +572,17 @@ function requestJourneyUpdate() {
   });
 }
 
-window.addEventListener("scroll", requestJourneyUpdate, {
-  passive: true
-});
+window.addEventListener(
+  "scroll",
+  requestJourneyUpdate,
+  { passive: true }
+);
 
 window.addEventListener("resize", requestJourneyUpdate);
 
+
 /* ==========================================
-   INITIALISE WEBSITE
+   13. INITIALISE WEBSITE
 ========================================== */
 
 function initialiseCreateora() {
@@ -503,7 +596,10 @@ function initialiseCreateora() {
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initialiseCreateora);
+  document.addEventListener(
+    "DOMContentLoaded",
+    initialiseCreateora
+  );
 } else {
   initialiseCreateora();
 }
