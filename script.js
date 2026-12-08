@@ -1,358 +1,353 @@
 
 const products = [
-  {id:1,name:'Blush Bloom Earrings',category:'Floral Jewellery',price:599,tag:'Bestseller',image:'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=85',desc:'A soft floral accent for celebrations.'},
-  {id:2,name:'Golden Hour Hoops',category:'Earrings',price:449,tag:'Everyday favourite',image:'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=85',desc:'Easy elegance, from day to evening.'},
-  {id:3,name:'Pearl Garden Hair Pin',category:'Hair Accessories',price:349,tag:'New',image:'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=85',desc:'A delicate finishing touch.'},
-  {id:4,name:'Petal Party Set',category:'Floral Jewellery',price:899,tag:'Occasion edit',image:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=85',desc:'A joyful set made for special moments.'},
-  {id:5,name:'Rose Muse Studs',category:'Earrings',price:399,tag:'Customer pick',image:'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=85',desc:'Small details with a lovely shine.'},
-  {id:6,name:'Pearl Twist Hair Band',category:'Hair Accessories',price:499,tag:'Gift idea',image:'https://images.unsplash.com/photo-1523263685509-57c1d050d19b?auto=format&fit=crop&w=700&q=85',desc:'An effortless accent for your look.'},
-  {id:7,name:'Daisy Dream Set',category:'Floral Jewellery',price:749,tag:'Limited edit',image:'https://images.unsplash.com/photo-1599459183200-59c7687a0276?auto=format&fit=crop&w=700&q=85',desc:'Playful floral details for happy days.'},
-  {id:8,name:'Classic Gold Drops',category:'Earrings',price:549,tag:'Versatile',image:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=85',desc:'A graceful pair you will reach for often.'}
+  { id: 1, name: "Blush Bloom Earrings", price: 599, category: "Earrings", symbol: "✿", tag: "BESTSELLER" },
+  { id: 2, name: "Golden Hour Hoops", price: 449, category: "Earrings", symbol: "◉", tag: "POPULAR" },
+  { id: 3, name: "Pearl Garden Hair Pin", price: 349, category: "Hair Accessories", symbol: "❀", tag: "" },
+  { id: 4, name: "Petal Party Set", price: 899, category: "Floral Jewellery", symbol: "✿", tag: "SPECIAL" },
+  { id: 5, name: "Rose Muse Studs", price: 399, category: "Earrings", symbol: "✧", tag: "" },
+  { id: 6, name: "Pearl Twist Hair Band", price: 499, category: "Hair Accessories", symbol: "❋", tag: "" },
+  { id: 7, name: "Daisy Dream Set", price: 749, category: "Floral Jewellery", symbol: "❀", tag: "POPULAR" },
+  { id: 8, name: "Classic Gold Drops", price: 549, category: "Earrings", symbol: "◇", tag: "" }
 ];
 
-const CART_STORAGE_KEY = 'createora-cart-v1';
-let cart = [];
+const CART_KEY = "createora-cart-v1";
+let cart = loadCart();
+let activeCategory = "All";
+let searchTerm = "";
 
-try {
-  const savedCart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
-  cart = Array.isArray(savedCart)
-    ? savedCart.filter(item =>
-        products.some(product => product.id === item.id) &&
-        Number.isInteger(item.qty) && item.qty > 0
-      ).map(item => ({
-        ...products.find(product => product.id === item.id),
-        qty: item.qty
-      }))
-    : [];
-} catch {
-  cart = [];
+const $ = (selector) => document.querySelector(selector);
+
+function loadCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
 }
-
-let activeFilter = 'All';
 
 function saveCart() {
-  try {
-    localStorage.setItem(
-      CART_STORAGE_KEY,
-      JSON.stringify(cart.map(({id, qty}) => ({id, qty})))
-    );
-  } catch {}
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
 }
 
-const money = n => new Intl.NumberFormat('en-IN', {
-  style: 'currency',
-  currency: 'INR',
-  maximumFractionDigits: 0
-}).format(n);
+function formatPrice(amount) {
+  return "₹" + Number(amount).toLocaleString("en-IN");
+}
 
-const grid = document.getElementById('productGrid');
+function showToast(message) {
+  const toast = $("#toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
 
 function renderProducts() {
-  const term = document.getElementById('searchInput').value.trim().toLowerCase();
+  const grid = $("#productGrid");
+  if (!grid) return;
 
-  const visible = products.filter(p =>
-    (activeFilter === 'All' || p.category === activeFilter) &&
-    (!term || `${p.name} ${p.category} ${p.desc}`.toLowerCase().includes(term))
-  );
+  const filtered = products.filter(product => {
+    const matchesCategory = activeCategory === "All" || product.category === activeCategory;
+    const matchesSearch = product.name.toLowerCase().includes(searchTerm);
+    return matchesCategory && matchesSearch;
+  });
 
-  grid.innerHTML = visible.length
-    ? visible.map(p => `
-      <article class="product-card">
-        <div class="product-image">
-          <img src="${p.image}" alt="${p.name}" loading="lazy">
-          <span class="product-tag">${p.tag}</span>
-          <button class="quick-add" data-add="${p.id}">ADD TO BAG +</button>
-        </div>
-        <div class="product-info">
-          <h3>${p.name}</h3>
-          <p>${p.category}</p>
-          <span class="price">${money(p.price)}</span>
-        </div>
-      </article>
-    `).join('')
-    : '<p>No pieces found. Try another search.';
+  const count = $("#productCount");
+  if (count) count.textContent = `${filtered.length} products`;
+
+  if (!filtered.length) {
+    grid.innerHTML = '<p class="empty-cart">No products found. Try another search.</p>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(product => `
+    <article class="product-card">
+      <div class="product-image">
+        ${product.tag ? `<span class="product-tag">${product.tag}</span>` : ""}
+        <span class="product-placeholder">${product.symbol}</span>
+      </div>
+      <div class="product-info">
+        <h3>${product.name}</h3>
+        <div class="product-price">${formatPrice(product.price)}</div>
+        <div class="product-category">${product.category}</div>
+        <button class="add-button" data-add="${product.id}">ADD TO BAG +</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function updateCartCount() {
+  const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+  if ($("#cartCount")) $("#cartCount").textContent = total;
+  if ($("#drawerCount")) $("#drawerCount").textContent = total;
 }
 
 function renderCart() {
-  saveCart();
+  const container = $("#cartItems");
+  if (!container) return;
 
-  const count = cart.reduce((s, i) => s + i.qty, 0);
-  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  updateCartCount();
 
-  document.getElementById('cartCount').textContent = count;
-  document.getElementById('drawerCount').textContent = `(${count})`;
-  document.getElementById('cartSubtotal').textContent = money(total);
+  if (!cart.length) {
+    container.innerHTML = '<div class="empty-cart">Your bag is waiting for something beautiful.</div>';
+    if ($("#cartSubtotal")) $("#cartSubtotal").textContent = formatPrice(0);
+    if ($("#checkoutButton")) $("#checkoutButton").disabled = true;
+    return;
+  }
 
-  document.getElementById('cartItems').innerHTML = cart.length
-    ? cart.map(i => `
-      <div class="cart-row">
-        <img src="${i.image}" alt="${i.name}">
+  let subtotal = 0;
+
+  container.innerHTML = cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+    if (!product) return "";
+    subtotal += product.price * item.quantity;
+
+    return `
+      <div class="cart-item">
+        <div class="cart-item-art">${product.symbol}</div>
         <div>
-          <h3>${i.name}</h3>
-          <p>${money(i.price)}</p>
-          <div class="qty">
-            <button data-qty="${i.id}" data-change="-1">−</button>
-            <span>${i.qty}</span>
-            <button data-qty="${i.id}" data-change="1">+</button>
+          <h4>${product.name}</h4>
+          <p>${formatPrice(product.price)}</p>
+          <div class="quantity-controls">
+            <button data-quantity="${product.id}" data-change="-1">−</button>
+            <span>${item.quantity}</span>
+            <button data-quantity="${product.id}" data-change="1">+</button>
           </div>
         </div>
-        <button class="remove-item" data-remove="${i.id}" aria-label="Remove ${i.name}">×</button>
+        <button class="remove-item" data-remove="${product.id}">Remove</button>
       </div>
-    `).join('')
-    : '<div class="empty-cart">Your bag is waiting for something lovely.</div>';
+    `;
+  }).join("");
+
+  if ($("#cartSubtotal")) $("#cartSubtotal").textContent = formatPrice(subtotal);
+  if ($("#checkoutButton")) $("#checkoutButton").disabled = false;
 }
 
-function toast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 2200);
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === id);
+  if (existing) existing.quantity += 1;
+  else cart.push({ id, quantity: 1 });
+
+  saveCart();
+  renderCart();
+  showToast(`${product.name} added to your bag`);
+}
+
+function changeQuantity(id, change) {
+  const item = cart.find(entry => entry.id === id);
+  if (!item) return;
+
+  item.quantity += change;
+  if (item.quantity <= 0) {
+    cart = cart.filter(entry => entry.id !== id);
+  }
+
+  saveCart();
+  renderCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  saveCart();
+  renderCart();
 }
 
 function openCart() {
-  document.getElementById('cartDrawer').classList.add('open');
-  document.getElementById('drawerBackdrop').classList.add('open');
-  document.getElementById('cartDrawer').setAttribute('aria-hidden', 'false');
+  $("#cartDrawer")?.classList.add("open");
+  $("#drawerBackdrop")?.classList.add("open");
+  document.body.style.overflow = "hidden";
 }
 
 function closeCart() {
-  document.getElementById('cartDrawer').classList.remove('open');
-  document.getElementById('drawerBackdrop').classList.remove('open');
-  document.getElementById('cartDrawer').setAttribute('aria-hidden', 'true');
+  $("#cartDrawer")?.classList.remove("open");
+  $("#drawerBackdrop")?.classList.remove("open");
+  document.body.style.overflow = "";
 }
 
-grid.addEventListener('click', e => {
-  const b = e.target.closest('[data-add]');
-  if (!b) return;
+function checkoutWhatsApp() {
+  if (!cart.length) return;
 
-  const p = products.find(x => x.id === Number(b.dataset.add));
-  const existing = cart.find(x => x.id === p.id);
-
-  existing ? existing.qty++ : cart.push({...p, qty: 1});
-
-  renderCart();
-  toast(`${p.name} added to your bag`);
-});
-
-document.getElementById('cartItems').addEventListener('click', e => {
-  const q = e.target.closest('[data-qty]');
-  const r = e.target.closest('[data-remove]');
-
-  if (q) {
-    const item = cart.find(x => x.id === Number(q.dataset.qty));
-    item.qty += Number(q.dataset.change);
-    if (item.qty <= 0) cart = cart.filter(x => x.id !== item.id);
-  }
-
-  if (r) cart = cart.filter(x => x.id !== Number(r.dataset.remove));
-
-  renderCart();
-});
-
-document.getElementById('cartToggle').addEventListener('click', openCart);
-document.getElementById('closeCart').addEventListener('click', closeCart);
-document.getElementById('drawerBackdrop').addEventListener('click', closeCart);
-
-document.querySelectorAll('.filter').forEach(b => {
-  b.addEventListener('click', () => {
-    document.querySelectorAll('.filter').forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    activeFilter = b.dataset.filter;
-    renderProducts();
-  });
-});
-
-document.querySelectorAll('.category-card').forEach(a => {
-  a.addEventListener('click', () => {
-    activeFilter = a.dataset.category;
-    document.querySelectorAll('.filter').forEach(x =>
-      x.classList.toggle('active', x.dataset.filter === activeFilter)
-    );
-    renderProducts();
-  });
-});
-
-document.getElementById('searchToggle').addEventListener('click', () => {
-  document.getElementById('searchPanel').classList.toggle('open');
-  document.getElementById('searchInput').focus();
-});
-
-document.getElementById('closeSearch').addEventListener('click', () =>
-  document.getElementById('searchPanel').classList.remove('open')
-);
-
-document.getElementById('searchInput').addEventListener('input', renderProducts);
-
-document.getElementById('menuToggle').addEventListener('click', () =>
-  document.getElementById('mainNav').classList.toggle('open')
-);
-
-document.getElementById('checkoutButton').addEventListener('click', () => {
-  if (!cart.length) {
-    toast('Your bag is empty');
+  const number = String(window.CREATEORA_CONFIG?.whatsappNumber || "").replace(/\D/g, "");
+  if (!number) {
+    showToast("WhatsApp number is not configured yet.");
     return;
   }
 
-  const lines = cart.map(i =>
-    `${i.name} x ${i.qty} — ${money(i.price * i.qty)}`
-  ).join('\n');
+  let total = 0;
+  const lines = cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+    if (!product) return "";
+    total += product.price * item.quantity;
+    return `${product.name} x ${item.quantity} = ${formatPrice(product.price * item.quantity)}`;
+  }).filter(Boolean);
 
-  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const message = [
+    "Hello Createora! I would like to place an order:",
+    "",
+    ...lines,
+    "",
+    `Subtotal: ${formatPrice(total)}`,
+    "",
+    "Please confirm availability and delivery details."
+  ].join("\n");
 
-  const msg = encodeURIComponent(
-    `Hello Createora! I would like to place an order:\n${lines}\nTotal: ${money(total)}\nPlease share the next steps.`
-  );
+  window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`, "_blank");
+}
 
-  const phone = (window.CREATEORA_CONFIG?.whatsappNumber || '').replace(/\D/g, '');
-  const url = phone
-    ? `https://wa.me/${phone}?text=${msg}`
-    : `https://wa.me/?text=${msg}`;
+function setCategory(category) {
+  activeCategory = category;
+  document.querySelectorAll(".filter-btn").forEach(button => {
+    button.classList.toggle("active", button.dataset.category === category);
+  });
+  renderProducts();
+}
 
-  window.open(url, '_blank', 'noopener');
+/* PRODUCT AND CART EVENTS */
+$("#productGrid")?.addEventListener("click", event => {
+  const button = event.target.closest("[data-add]");
+  if (button) addToCart(Number(button.dataset.add));
 });
 
-document.getElementById('newsletterForm').addEventListener('submit', e => {
-  e.preventDefault();
-  document.getElementById('newsletterMessage').textContent =
-    'Thank you! Newsletter signup will be connected when the store backend is set up.';
-  e.target.reset();
+$("#cartItems")?.addEventListener("click", event => {
+  const quantityButton = event.target.closest("[data-quantity]");
+  const removeButton = event.target.closest("[data-remove]");
+
+  if (quantityButton) {
+    changeQuantity(
+      Number(quantityButton.dataset.quantity),
+      Number(quantityButton.dataset.change)
+    );
+  }
+
+  if (removeButton) removeFromCart(Number(removeButton.dataset.remove));
 });
 
-document.getElementById('year').textContent = new Date().getFullYear();
+$("#filterButtons")?.addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
+  if (button) setCategory(button.dataset.category);
+});
 
+document.querySelectorAll("[data-filter]").forEach(card => {
+  card.addEventListener("click", () => {
+    setCategory(card.dataset.filter);
+  });
+});
+
+$("#cartToggle")?.addEventListener("click", openCart);
+$("#closeCart")?.addEventListener("click", closeCart);
+$("#drawerBackdrop")?.addEventListener("click", closeCart);
+$("#checkoutButton")?.addEventListener("click", checkoutWhatsApp);
+
+/* SEARCH */
+$("#searchToggle")?.addEventListener("click", () => {
+  $("#searchPanel")?.classList.toggle("open");
+  $("#searchInput")?.focus();
+});
+
+$("#closeSearch")?.addEventListener("click", () => {
+  $("#searchPanel")?.classList.remove("open");
+});
+
+$("#searchInput")?.addEventListener("input", event => {
+  searchTerm = event.target.value.trim().toLowerCase();
+  renderProducts();
+});
+
+/* MOBILE MENU */
+$("#menuToggle")?.addEventListener("click", () => {
+  $("#mainNav")?.classList.toggle("open");
+});
+
+document.querySelectorAll("#mainNav a").forEach(link => {
+  link.addEventListener("click", () => $("#mainNav")?.classList.remove("open"));
+});
+
+/* NEWSLETTER */
+$("#newsletterForm")?.addEventListener("submit", event => {
+  event.preventDefault();
+  const email = $("#newsletterEmail")?.value.trim();
+  if (!email) return;
+
+  if ($("#newsletterMessage")) {
+    $("#newsletterMessage").textContent = "Thank you! Newsletter sign-up is not connected yet.";
+  }
+  event.target.reset();
+});
+
+/* SCROLL-BASED FLOWER TO JEWELLERY TRANSFORMATION */
+const journeyStages = [
+  {
+    title: "A flower becomes<br><em>something beautiful.</em>",
+    description: "Every beautiful creation starts with one little bloom.",
+    step: "01 / 04",
+    object: "object-flower"
+  },
+  {
+    title: "A bloom becomes<br><em>beautiful earrings.</em>",
+    description: "A little floral detail that makes every look special.",
+    step: "02 / 04",
+    object: "object-earrings"
+  },
+  {
+    title: "Beauty takes the shape<br>of a <em>bangle.</em>",
+    description: "Golden details and delicate floral inspiration.",
+    step: "03 / 04",
+    object: "object-bangle"
+  },
+  {
+    title: "The final touch<br><em>a beautiful necklace.</em>",
+    description: "One little bloom becomes a piece to remember.",
+    step: "04 / 04",
+    object: "object-necklace"
+  }
+];
+
+function updateJourney() {
+  const section = $("#jewelleryJourney");
+  if (!section) return;
+
+  const total = section.offsetHeight - window.innerHeight;
+  if (total <= 0) return;
+
+  const rect = section.getBoundingClientRect();
+  const travelled = Math.max(0, Math.min(total, -rect.top));
+  const progress = travelled / total;
+
+  const stageIndex = Math.min(3, Math.floor(progress * 4));
+  const stage = journeyStages[stageIndex];
+
+  document.querySelectorAll(".journey-object").forEach(object => {
+    object.classList.toggle("active", object.classList.contains(stage.object));
+  });
+
+  const title = $("#journeyTitle");
+  const description = $("#journeyDescription");
+  const step = $("#journeyStep");
+
+  if (title && title.innerHTML !== stage.title) title.innerHTML = stage.title;
+  if (description && description.textContent !== stage.description) {
+    description.textContent = stage.description;
+  }
+  if (step && step.textContent !== stage.step) step.textContent = stage.step;
+}
+
+let journeyFrame = null;
+window.addEventListener("scroll", () => {
+  if (journeyFrame !== null) return;
+  journeyFrame = requestAnimationFrame(() => {
+    updateJourney();
+    journeyFrame = null;
+  });
+}, { passive: true });
+
+window.addEventListener("resize", updateJourney);
+
+/* INITIALISE */
+if ($("#year")) $("#year").textContent = new Date().getFullYear();
 renderProducts();
 renderCart();
-
-/* CREATEORA SCROLL-CONTROLLED NECKLACE */
-
-(() => {
-  const section = document.getElementById('creationStory');
-  const stage = document.getElementById('creationStage');
-  const label = document.getElementById('creationLabel');
-  const percent = document.getElementById('creationPercent');
-
-  if (!section || !stage) return;
-
-  const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches;
-
-  const clamp = (value, min = 0, max = 1) =>
-    Math.max(min, Math.min(max, value));
-
-  const lerp = (start, end, progress) =>
-    start + (end - start) * progress;
-
-  const flowers = [
-    { selector: '.flower-left', from: [-80, 275], to: [190, 275], delay: 0.25 },
-    { selector: '.flower-centre', from: [300, 430], to: [300, 350], delay: 0.40 },
-    { selector: '.flower-right', from: [680, 275], to: [410, 275], delay: 0.55 }
-  ];
-
-  const flowerElements = flowers.map(item => ({
-    ...item,
-    element: stage.querySelector(item.selector)
-  }));
-
-  const chain = stage.querySelector('.chain-draw');
-
-  if (chain) {
-    chain.setAttribute('pathLength', '1');
-    chain.style.strokeDasharray = '1';
-  }
-
-  function updateCreation() {
-    const rect = section.getBoundingClientRect();
-
-    // Progress starts as the section enters the viewport
-    // and finishes as the section leaves the viewport.
-    const progress = clamp(
-      (window.innerHeight - rect.top) / (rect.height + window.innerHeight)
-    );
-
-    stage.style.setProperty('--progress', progress.toFixed(3));
-
-    if (chain) {
-      chain.style.strokeDashoffset = String(1 - progress);
-    }
-
-    // Reveal pearls progressively.
-    const pearls = stage.querySelector('.assembly-pearls');
-    if (pearls) {
-      pearls.style.opacity = String(clamp(progress * 1.8));
-    }
-
-    // Move each flower towards its final necklace position.
-    flowerElements.forEach(flower => {
-      if (!flower.element) return;
-
-      const localProgress = clamp(
-        (progress - flower.delay) / (0.90 - flower.delay)
-      );
-
-      const eased = localProgress * localProgress * (3 - 2 * localProgress);
-
-      const x = lerp(flower.from[0], flower.to[0], eased);
-      const y = lerp(flower.from[1], flower.to[1], eased);
-
-      flower.element.style.transform = `translate(${x}px, ${y}px)`;
-      flower.element.style.opacity = String(clamp(localProgress * 2));
-    });
-
-    const value = Math.round(progress * 100);
-    percent.textContent = `${value}%`;
-
-    if (progress < 0.25) {
-      label.textContent = 'Gathering the little details';
-    } else if (progress < 0.50) {
-      label.textContent = 'Connecting every little piece';
-    } else if (progress < 0.80) {
-      label.textContent = 'Bringing the flowers together';
-    } else if (progress < 0.95) {
-      label.textContent = 'Almost ready...';
-    } else {
-      label.textContent = 'Your creation is complete';
-    }
-
-    stage.classList.toggle('complete', progress >= 0.95);
-  }
-
-  if (reducedMotion) {
-    stage.style.setProperty('--progress', '1');
-    stage.classList.add('complete');
-
-    flowerElements.forEach(flower => {
-      if (!flower.element) return;
-      flower.element.style.transform =
-        `translate(${flower.to[0]}px, ${flower.to[1]}px)`;
-      flower.element.style.opacity = '1';
-    });
-
-    if (chain) chain.style.strokeDashoffset = '0';
-
-    const pearls = stage.querySelector('.assembly-pearls');
-    if (pearls) pearls.style.opacity = '1';
-
-    label.textContent = 'A beautiful creation';
-    percent.textContent = '100%';
-    return;
-  }
-
-  let ticking = false;
-
-  function requestUpdate() {
-    if (ticking) return;
-
-    ticking = true;
-
-    window.requestAnimationFrame(() => {
-      updateCreation();
-      ticking = false;
-    });
-  }
-
-  window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', requestUpdate);
-
-  updateCreation();
-})();
+updateJourney();
