@@ -677,3 +677,71 @@ em { color: var(--rose-dark); font-weight: 400; }
   .newsletter-section form { flex-direction: column; gap: 8px; }
   .newsletter-section form button { padding: 15px; }
 }
+
+/* CREATEORA: CONTINUOUS SCROLLING JEWELLERY */
+
+.jewellery-journey {
+  height: 0 !important;
+  min-height: 0 !important;
+  position: static !important;
+}
+
+.journey-sticky {
+  position: fixed !important;
+  top: 15vh;
+  right: 5%;
+  width: min(290px, 28vw);
+  height: auto !important;
+  min-height: 0 !important;
+  display: block !important;
+  padding: 0 !important;
+  z-index: 25;
+  pointer-events: none;
+  overflow: visible !important;
+  transition: top .12s linear;
+}
+
+.journey-heading,
+.journey-progress {
+  display: none !important;
+}
+
+.journey-art {
+  width: 100%;
+  max-width: none;
+}
+
+.journey-art svg {
+  width: 100%;
+  height: auto;
+}
+
+.journey-object {
+  opacity: 0;
+  transform: scale(.65) translateY(25px);
+  transition: opacity .45s ease, transform .65s ease;
+}
+
+.journey-object.active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Hide the old hero flower. The travelling flower takes its place. */
+.hero-flower {
+  opacity: 0;
+}
+
+@media (max-width: 800px) {
+  .journey-sticky {
+    width: 145px;
+    right: 2%;
+  }
+}
+
+@media (max-width: 480px) {
+  .journey-sticky {
+    width: 115px;
+    right: 1%;
+  }
+}
